@@ -1,5 +1,3 @@
-import secrets
-
 from pwdlib import PasswordHash
 import jwt
 from datetime import datetime, timedelta, timezone
@@ -15,7 +13,7 @@ def verify_password(password: str, hashed_password: str) -> bool:
     return password_hash.verify(password, hashed_password)
 
 
-SECRET_KEY = "yw6Y7Hb5U-CJV1mkdZnV1Ue391GhetL-XH7PGSuCqSo"
+SECRET_KEY = "yw6Y7Hb5U-CJV1mkdZnV1Ue391GhetL-XH7PGSuCqSo"  # secrets.token_urlsafe(32)
 ALGORITHM = "HS256"
 
 

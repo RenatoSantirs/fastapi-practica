@@ -15,7 +15,7 @@ router = APIRouter()
 
 
 @router.post("/registro", response_model=UsuarioResponse)
-def registrar_usuario(user: UsuarioCreate, db: Session = Depends(get_db)):
+def registrar_usuario(user: UsuarioCreate, db: Session = Depends(get_db)):  # noqa: B008
     usercrear = db.query(Usuario).filter(Usuario.email == user.email).first()
 
     if usercrear:
@@ -62,7 +62,7 @@ def iniciarsesion(user: UsuarioLogin, db: Session = Depends(get_db)):
 
 
 @router.get("/usuarios/sesion")
-def obtenerusuario(user=Depends(get_current_user)):
+def obtenerusuario(user=Depends(get_current_user)):  # noqa: B008
     return user
 
 
